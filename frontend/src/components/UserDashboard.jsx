@@ -61,7 +61,7 @@ function UserDashboard() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`http://127.0.0.1:8000/users/${user.id}`, {
+      const response = await fetch(`http://127.0.0.1:5000/users/${user.id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"
@@ -97,7 +97,7 @@ function UserDashboard() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`http://127.0.0.1:8000/users/${user.id}`, {
+      const response = await fetch(`http://127.0.0.1:5000/users/${user.id}`, {
         method: "DELETE"
       });
 

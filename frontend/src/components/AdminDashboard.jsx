@@ -57,7 +57,7 @@ function AdminDashboard() {
     setIsLoading(true);
     setErrorMessage("");
     try {
-      const response = await fetch("http://127.0.0.1:8000/admin/users");
+      const response = await fetch("http://127.0.0.1:5000/admin/users");
       if (!response.ok) {
         throw new Error("Failed to fetch users list.");
       }
@@ -103,7 +103,7 @@ function AdminDashboard() {
 
   const handleStatusUpdate = async (userId, newStatus) => {
     try {
-      const response = await fetch(`http://127.0.0.1:8000/admin/users/${userId}/status`, {
+      const response = await fetch(`http://127.0.0.1:5000/admin/users/${userId}/status`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"
@@ -155,7 +155,7 @@ function AdminDashboard() {
     setIsSavingEdit(true);
 
     try {
-      const response = await fetch(`http://127.0.0.1:8000/admin/users/${editingUser.id}`, {
+      const response = await fetch(`http://127.0.0.1:5000/admin/users/${editingUser.id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"
@@ -185,7 +185,7 @@ function AdminDashboard() {
   // Delete user
   const handleDeleteUser = async () => {
     try {
-      const response = await fetch(`http://127.0.0.1:8000/admin/users/${deletingUserId}`, {
+      const response = await fetch(`http://127.0.0.1:5000/admin/users/${deletingUserId}`, {
         method: "DELETE"
       });
 
